@@ -1,0 +1,61 @@
+name: Build and deploy to Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only one deploy at a time; a newer push cancels an older run.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # --- Same as the old generate-posts.yml ---
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Generate posts.json
+        run: php scripts/generate-posts.php
+
+      - name: Commit posts.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add documents/blogs/posts.json
+          # [skip ci] stops this commit from triggering a second deploy;
+          # this run already deploys the updated posts.json below.
+          git commit -m "Auto-update posts.json [skip ci]" || exit 0
+          git push https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }} HEAD:${{ github.ref_name }}
+
+      # --- New: ship the site to the server ---
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Deploy with rsync
+        run: |
+          # The server's authorized_keys pins this key to /srv/petagara.info
+          # via rrsync, so the destination "./" means that folder.
+          rsync -rltvz --delete \
+            --chmod=D755,F644 \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude 'scripts/' \
+            --exclude 'CNAME' \
+            ./ \
+            deploy@${{ secrets.DEPLOY_HOST }}:./
