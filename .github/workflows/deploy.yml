@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # --- Same as the old generate-posts.yml ---
+      # --- Blog index (same as the old generate-posts.yml) ---
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -39,7 +39,20 @@ jobs:
           git commit -m "Auto-update posts.json [skip ci]" || exit 0
           git push https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ github.repository }} HEAD:${{ github.ref_name }}
 
-      # --- New: ship the site to the server ---
+      # --- Build: render the resume, make gallery thumbnails ---
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install build tools
+        run: npm ci
+
+      - name: Build
+        run: node scripts/build.js
+
+      # --- Ship the site to the server ---
       - name: Set up SSH
         run: |
           mkdir -p ~/.ssh
@@ -51,11 +64,19 @@ jobs:
         run: |
           # The server's authorized_keys pins this key to /srv/petagara.info
           # via rrsync, so the destination "./" means that folder.
+          # public/photos/ is left out: the originals keep their GPS metadata,
+          # so only the stripped copies in public/gallery/ go to the server.
           rsync -rltvz --delete \
             --chmod=D755,F644 \
             --exclude '.git/' \
             --exclude '.github/' \
+            --exclude '.gitignore' \
             --exclude 'scripts/' \
+            --exclude 'deploy/' \
+            --exclude 'node_modules/' \
+            --exclude 'package.json' \
+            --exclude 'package-lock.json' \
+            --exclude 'public/photos/' \
             --exclude 'CNAME' \
             ./ \
             deploy@${{ secrets.DEPLOY_HOST }}:./

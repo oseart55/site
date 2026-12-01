@@ -4,35 +4,41 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blog Post</title>
+    <title>Blog Post — Matthew Petagara</title>
     <link rel="stylesheet" href="./styles/navbar.css">
     <link rel="stylesheet" href="./styles/blog.css">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <meta name="description" content="A blog post by Matthew Petagara.">
+    <link rel="canonical" href="https://www.petagara.info/post">
+    <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Matthew Petagara">
+    <meta property="og:title" content="Blog Post — Matthew Petagara">
+    <meta property="og:description" content="A blog post by Matthew Petagara.">
+    <meta property="og:url" content="https://www.petagara.info/post">
+    <meta property="og:image" content="https://www.petagara.info/public/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C8MW1F3TEN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-C8MW1F3TEN');
+    </script>
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C8MW1F3TEN"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-C8MW1F3TEN');
-</script>
 
 <body>
-    <div style="width: 100%; position: fixed; top: 0; left: 0; z-index: 1;">
+    <div class="navbar-wrap">
         <header class="navbar">
-            <nav class="links">
-                <select id="nav-select" onchange="location.href=this.value;">
-                    <option disabled selected>Go to...</option>
-                    <option value="/">🏠 Home</option>
-                    <option value="/blog">📝 Blog</option>
-                    <option value="/resume">📄 Resume</option>
-                    <option value="/projects">💻 Projects</option>
-                    <option value="/social">💬 Social</option>
-                    <option value="/photos">📷 Photos</option>
-                </select>
+            <nav class="links" aria-label="Main">
+                <a href="/">Home</a>
+                <a href="/resume">Resume</a>
+                <a href="/photos">Photos</a>
             </nav>
         </header>
     </div>
@@ -87,7 +93,7 @@
                 });
         }
     </script>
-    <script src="./js/navbar.js"></script>
+    <script src="/js/site.js"></script>
 </body>
 
 </html>

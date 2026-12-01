@@ -16,6 +16,9 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  /* keep content clear of the fixed nav bar */
+  padding: 70px 0 30px;
+  box-sizing: border-box;
 }
 
 .container {
@@ -76,4 +79,13 @@ footer {
   text-align: center;
   font-size: 0.9rem;
   color: #aaa;
+}
+
+/* Icon-only links: no underline under the image */
+.about a:has(> img) {
+  text-decoration: none;
+}
+
+.about a img {
+  vertical-align: middle;
 }
