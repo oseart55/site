@@ -52,6 +52,15 @@ jobs:
       - name: Build
         run: node scripts/build.js
 
+      - name: Fetch CeTls for the Windows CE page
+        run: |
+          # The CE page serves these directly (over plain HTTP) because the
+          # devices can't download from GitHub until CeTls is installed.
+          mkdir -p ce/files
+          curl -fsSL -o ce/files/CeTls.exe https://github.com/oseart55/CeTls/releases/latest/download/CeTls.exe
+          curl -fsSL -o ce/files/cetls.dll https://github.com/oseart55/CeTls/releases/latest/download/cetls.dll
+          ls -l ce/files
+
       # --- Ship the site to the server ---
       - name: Set up SSH
         run: |
