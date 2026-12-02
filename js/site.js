@@ -7,7 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const current = normalize(window.location.pathname);
 
     for (const link of document.querySelectorAll(".navbar nav.links a")) {
-        if (normalize(link.getAttribute("href")) === current) {
+        const target = normalize(link.getAttribute("href"));
+        // Exact match, or a page inside a section (e.g. /projects/windows-ce/ -> Projects)
+        if (target === current || (target !== "/" && current.startsWith(target + "/"))) {
             link.setAttribute("aria-current", "page");
         }
     }

@@ -1,2 +1,4 @@
 node_modules/
 public/gallery/
+projects/**/index.html
+projects/index.html
